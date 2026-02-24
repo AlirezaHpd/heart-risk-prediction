@@ -24,8 +24,8 @@ decision-making and ethical considerations.
   - Clinical measurements (ejection fraction, blood pressure)
   - Laboratory values (serum creatinine, serum sodium)
 
-📁 Dataset location:
-data/raw/heart_failure_clinical_records_dataset.csv
+📁 Dataset location:  
+`data/raw/heart_failure_clinical_records_dataset.csv`
 
 ---
 
@@ -41,8 +41,8 @@ Key observations:
   - Low ejection fraction
   - Elevated serum creatinine
 
-📓 Notebook:
-notebooks/01_eda.ipynb
+📓 Notebook:  
+`notebooks/01_eda.ipynb`
 
 ---
 
@@ -58,8 +58,8 @@ A Logistic Regression model was implemented as a baseline.
 - **Recall ≈ 0.526**
 - **False Negatives = 9**
 
-📓 Notebook:
-notebooks/02_logistic_baseline.ipynb
+📓 Notebook:  
+`notebooks/02_logistic_baseline.ipynb`
 
 This model served as a reference point for more advanced models.
 
@@ -75,9 +75,11 @@ A Random Forest classifier was trained to capture non-linear relationships.
 
 ### Trade-off:
 - High recall came at the cost of reduced stability and increased false positives.
+- The model showed higher variance across thresholds, making it less suitable
+  as a stable clinical decision-support system.
 
-📓 Notebook:
-notebooks/03_random_forest.ipynb
+📓 Notebook:  
+`notebooks/03_random_forest.ipynb`
 
 ---
 
@@ -93,6 +95,19 @@ high recall, stability, and interpretability.
 - **Threshold = 0.50**
 - **Recall ≈ 0.526**
 
+### Feature Importance (Gain-based):
+Analysis of XGBoost feature importance revealed clinically meaningful drivers
+of mortality risk:
+
+- **Serum creatinine** — indicator of renal dysfunction, a well-established
+  prognostic factor in heart failure patients.
+- **Ejection fraction** — reflects cardiac pump efficiency and severity of
+  systolic dysfunction.
+
+These features were the strongest contributors to mortality risk prediction,
+aligning with established cardiology knowledge and reinforcing the medical
+plausibility of the model.
+
 ---
 
 ## 🎯 Threshold Optimization (Medical Decision)
@@ -106,10 +121,14 @@ Thresholds were systematically evaluated to minimize False Negatives.
 - **Recall:** 0.895
 - **False Negatives:** 2 patients
 
-This threshold reflects a **clinical policy decision**, favoring patient safety over precision.
+This threshold reflects a **clinical policy decision**, favoring patient safety
+over precision.
 
-📓 Notebook:
-notebooks/04_xgboost.ipynb
+This operating point is intentionally conservative and reflects real-world
+clinical screening priorities rather than pure statistical optimization.
+
+📓 Notebook:  
+`notebooks/04_xgboost.ipynb`
 
 ---
 
@@ -152,7 +171,8 @@ Key clinical drivers identified:
 - **Serum creatinine** (renal dysfunction)
 - **Ejection fraction** (cardiac pump efficiency)
 
-These align with established cardiology knowledge, supporting the model’s plausibility.
+These findings align with established cardiology knowledge and support the model’s
+clinical plausibility.
 
 ---
 
@@ -197,6 +217,8 @@ Any real-world deployment would require:
 
 │ └── raw/
 
+│ └── heart_failure_clinical_records_dataset.csv
+
 ├── notebooks/
 
 │ ├── 01_eda.ipynb
@@ -220,3 +242,7 @@ that integrates statistical rigor, clinical reasoning, and ethical awareness.
 Rather than blindly optimizing metrics, the system is designed around
 real-world healthcare priorities, making it suitable for educational,
 research, and portfolio use.
+
+> ⚠️ Disclaimer:  
+> This project is for educational and research purposes only and is not intended
+> for direct clinical use without proper medical validation.
